@@ -20,7 +20,7 @@ public class Curriculum{
     }
 
     public  int getCoeff(Subject subject) throws IllegalStateException{
-         if (!this.subjectCredits.containsKey(subject)){
+         if (!subjectExist(subject)){
             throw new IllegalStateException("Subject " + subject + " does not exist in curriculum " + this.name);
         }
         return this.subjectCredits.get(subject);
