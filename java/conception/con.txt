@@ -1,0 +1,236 @@
+Seance de 10.11.26 : https://nextcloud.univ-lille.fr/index.php/s/g4C98YzQC28JkmT
+
+Seance de 17.11.26 : https://nextcloud.univ-lille.fr/index.php/s/dS3tz7YNy8caMMK
+
+Seance de 24.11.26 :  https://nextcloud.univ-lille.fr/index.php/f/413087913
+
+Seance de 1.12.26 : https://nextcloud.univ-lille.fr/index.php/s/MEoCwMEcbZKF3GP
+
+
+#TD Conception
+* l'ajout de nvls actions demandent de modifier la classe Player
+* si je veux limiter le nombre d'actions fait par un Player, je suis obligé de créer une nouvelle classe qui hérite de Player et recoder la méthode act() en entier.
+* le choix de l'action et l'execution de l'action se font de manière monolithique ce qui empêche de reutiliser l'une ou l'autre de manière independante dans les sous-classes
+(VOIR .PDF td_conceptions_supports disponibles sur nextcloud)
+
+Player
+----------
++Player(List<Action>)
+----------
++act():void
++chooseAction():Action
+
+public interface Action {
+
+    void act();
+
+}
+
+
+public class Player implements Action {
+
+    List<ActionAdapter> actions;
+
+    Room currentRoom;
+
+    GameBoard board;
+
+
+    public Player(List<ActionAdapter> choices, Room room, GameBoard board) {
+
+    this.actions=actions;
+
+    this.room=room;
+
+    this.board=board;
+
+    }
+
+
+    protected Action chooseAction() throws InvalidActionException {
+
+    Scanner in = new Scanner(System.in);
+
+    System.out.println("what do you want to do ?");
+
+    for (ActionAdapter a:actions) {
+
+    System.out.println(" - "+a.getLabel());
+
+    String choice = in.nextLine();
+
+    in.close();
+
+
+    for (ActionAdapter a:actions) {
+
+    if (choice.equals(a.getLabel())
+
+    return a;
+
+    }
+
+
+    throw new InvalidActionException(choice);
+
+    }
+
+
+    public void act() {
+
+    try {
+
+    ActionAdapter a=this.chooseAction();
+
+    if (a.can(this.currentRoom)) {
+
+    a.act();
+
+    } else {
+
+    System.out.println(" action not possible...");
+
+    }
+
+    } catch (InvalidActionException iae) {
+
+    System.out.println(" action not possible...");
+
+    }
+
+    }
+
+}
+
+
+public abstract class ActionAdapter implements Action {
+
+    protected String label;
+
+
+    public ActionAdapter(String label) {
+
+    this.label=label;
+
+    }
+
+
+    public abstract void act();
+
+    public abstract boolean can(Room room);
+
+
+    public String getLabel() {
+
+    return this.label;
+
+      }
+}
+
+public class ActionMove extends ActionAdapter implements Action {
+
+    public ActionMove() {
+
+    super("move");
+
+      }
+      
+      public boolean can(Room room) {
+
+    return room.monsters().size()==0;
+
+      }
+      
+      public void act() {
+         System.out.println(" player use some object..."
+      }
+}
+
+public class ActionAttack extends ActionAdapter implements Action {
+
+    public ActionMove() {
+
+    super("attack");
+
+      }
+      
+      public boolean can(Room room) {
+
+    return room.monsters().size()>0;
+
+      }
+      
+      public void act() {
+         System.out.println(" player use some object..."
+      }
+}
+
+public class ActionLook extends ActionAdapter implements Action {
+
+    public ActionMove() {
+
+    super("look");
+
+      }
+      
+      public boolean can(Room room) {
+
+    return true;
+
+      }
+      
+      public void act() {
+         System.out.println(" player use some object..."
+      }
+}
+
+public class PlayerMoveAttack extends Player implements Action {
+
+    public PlayerMoveAttack() {
+
+    List<ActionAdapter> arr=new ArrayList<ActionAdapter>(); 
+
+    arr.add(new ActionMove()); 
+
+    arr.add(new ActionAttack());
+
+    super(arr);
+
+    }
+
+}
+
+
+
+public class PlayerMain {
+
+    public static void main( String a[]) {
+
+    Player p1=new PlayerMoveAttack();
+
+
+    List<ActionAdapter> arr=new ArrayList<ActionAdapter>(); 
+
+    arr.add(new ActionMove()); 
+
+    arr.add(new ActionAttack());
+
+    arr.add(new ActionLook());
+
+
+    Player p2=new Player(arr);
+
+
+    p1.act();
+
+    p2.act();
+
+
+    }
+
+}
+
+
+
+
+
