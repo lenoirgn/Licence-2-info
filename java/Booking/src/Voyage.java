@@ -1,4 +1,4 @@
-public abstract class Voyage{
+public abstract class Voyage implements Reservable{
     protected int id;
     protected String destination;
     protected String depart;
@@ -44,5 +44,18 @@ public abstract class Voyage{
         this.placeDispo++;
     }
 
+    
     public abstract  double calculerPrixFinal();
+
+
+    public boolean estDisponible(){
+        return this.placeDispo==0;
+    }
+
+    public void reserver() throws NotPlacesException{
+        if(this.estDisponible()){
+            throw new NotPlacesException("Pas Places");
+        }
+        this.reserverPlace();
+    }
 }

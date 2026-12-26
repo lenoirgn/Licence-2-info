@@ -1,9 +1,9 @@
-public class Avion extends Voyage{
+public class Bus extends Voyage{
 
     private String compagnie;
     private boolean wifi;
 
-    public Avion(int id,String destination,String depart,double prix,int dispo,String compagnie,boolean wifi){
+    public Bus(int id,String destination,String depart,double prix,int dispo,String compagnie,boolean wifi){
         super( id, destination, depart, prix, dispo);
         this.compagnie=compagnie;
         this.wifi=wifi;
