@@ -1,0 +1,31 @@
+public class Client{
+
+    private String name;
+    private int id;
+
+    public Client(String name,int id){
+        this.name=name;
+        this.id=id;
+    }
+
+    public String getName(){
+        return this.name;
+    }
+
+    public int getId(){
+        return this.id;
+    }
+
+    public String toString(){
+        return this.name+ " "+this.id;
+    }
+
+    public boolean equals(Object o){
+        if (! (o instanceof Client)){
+            return false;
+        }
+        Client other=(Client) o;
+        return this.id==other.id;
+    }
+    
+}
